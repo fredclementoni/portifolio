@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Patrícia Moraes — Clementoni Studio</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --paper:#f4f2ec;--ink:#312326;--nude:#ebd7cb;--rose:#c49095;--wine:#812b2b;
+ --gutter:clamp(22px,6vw,92px);--section-space:clamp(46px,7vw,100px);
+}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+header,footer{padding:24px var(--gutter);display:flex;justify-content:space-between;align-items:center;gap:12px}
+header{border-bottom:1px solid #31232626}
+header strong{letter-spacing:-.035em}
+a{color:inherit}
+.label{font-size:.72rem;letter-spacing:.12em;text-transform:uppercase}
+.section{padding:var(--section-space) var(--gutter)}
+h1,h2{margin:0;font-weight:500;line-height:.99;letter-spacing:-.055em}
+h1{font-size:clamp(54px,10vw,148px);margin:18px 0 24px}
+h2{font-size:clamp(32px,5vw,72px)}
+p{margin:0;max-width:49ch;line-height:1.6;font-size:clamp(16px,1.8vw,20px)}
+.split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(20px,5vw,76px);align-items:center}
+.intro{padding-bottom:clamp(28px,4vw,56px)}
+.hero{display:grid;place-items:center;background:var(--nude);text-align:center}
+.hero img{display:block;width:min(100%,760px);max-height:520px;object-fit:contain}
+.identity{background:#efded7}
+.identity img{background:var(--rose);border-radius:4px}
+.palette{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin-top:clamp(24px,4vw,48px)}
+.palette span{display:flex;align-items:end;min-height:clamp(68px,10vw,140px);padding:12px;font-size:clamp(12px,1.5vw,16px)}
+.nude{background:var(--nude)}.rose{background:var(--rose)}.wine{background:var(--wine);color:white}
+.section-heading{margin-bottom:28px}
+.section-heading p{margin-top:16px}
+figure{margin:0;min-width:0}
+figure img{display:block;width:100%;height:auto}
+figcaption{padding:10px 0 0;font-size:.8rem;line-height:1.4}
+.works{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(16px,2.5vw,34px);align-items:start}
+.digital{background:#efded7}
+.digital-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.45fr) minmax(0,1fr)}
+.digital-grid img{height:clamp(240px,40vw,530px);object-fit:contain;object-position:center top}
+.credits{background:#43262b;color:var(--paper)}
+.credits dl{margin:0;display:grid;gap:8px 18px;grid-template-columns:auto 1fr;font-size:1rem;line-height:1.5}
+.credits dd{margin:0}
+footer{font-size:.8rem}
+@media(min-width:700px){
+ header{padding-block:16px}
+ .intro{padding-block:clamp(22px,4dvh,36px)}
+ .intro h1{font-size:clamp(52px,7vw,92px);margin:10px 0 14px}
+ .hero img{height:clamp(160px,32dvh,260px)}
+ .hero+.section{padding-block:clamp(20px,4dvh,42px)}
+ .hero+.section h2{font-size:clamp(30px,4vw,56px)}
+}
+@media(max-width:650px){
+ .split,.works{grid-template-columns:minmax(0,1fr)}
+ .hero img{max-height:360px}
+ .identity figure{max-width:350px}
+ .digital-grid img{height:auto;max-height:540px}
+}
+</style>
+</head>
+<body>
+<header id="top"><strong>Clementoni Studio</strong><span class="label">Portfólio</span></header>
+<main>
+ <section class="section intro">
+  <span class="label">Estética e micropigmentação</span>
+  <h1>Patrícia Moraes</h1>
+  <p>Redesign de logotipo e identidade visual, com aplicações na fachada e na comunicação digital.</p>
+ </section>
+ <figure class="hero">
+  <img src="images/0b052252061473b362.webp" width="2000" height="2000" alt="Logotipo Patrícia Moraes com o monograma P cercado de arabescos">
+ </figure>
+ <section class="section split">
+  <h2>Uma nova composição para a marca</h2>
+  <p>O redesign preservou os arabescos da identidade anterior e os reorganizou em torno da inicial “P”. O nome ganhou uma tipografia sem serifa, que contrasta com o desenho ornamental do símbolo.</p>
+ </section>
+ <section class="section identity">
+  <div class="split">
+   <figure>
+    <img src="images/fb656afc1d46ecbf19.webp" width="2000" height="2000" loading="lazy" alt="Versão rosé da identidade visual de Patrícia Moraes">
+    <figcaption>Versão da marca para perfil</figcaption>
+   </figure>
+   <div class="section-heading">
+    <h2>Identidade visual</h2>
+    <p>Os tons rosados e nude aparecem nas versões da marca, na sinalização e nas peças de comunicação.</p>
+   </div>
+  </div>
+  <div class="palette" aria-label="Tons presentes na identidade">
+   <span class="nude">Nude</span><span class="rose">Rosé</span><span class="wine">Vinho</span>
+  </div>
+ </section>
+ <section class="section">
+  <div class="section-heading">
+   <h2>A marca na fachada</h2>
+   <p>A placa reúne o símbolo, o nome e o contato. O mockup mostra como a peça se integra à entrada.</p>
+  </div>
+  <div class="works">
+   <figure>
+    <img src="images/38ba3e4153dcd6b1ee.webp" width="1920" height="1080" loading="lazy" alt="Mockup da placa rosé na fachada">
+    <figcaption>Simulação na fachada</figcaption>
+   </figure>
+   <figure>
+    <img src="images/24c21b67a2f402dc62.webp" width="2000" height="1247" loading="lazy" alt="Arte final da placa de identificação de Patrícia Moraes">
+    <figcaption>Arte final da placa</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="section digital">
+  <div class="section-heading">
+   <h2>Comunicação digital</h2>
+   <p>As peças promocionais aplicam a identidade na divulgação de tratamentos e ofertas.</p>
+  </div>
+  <div class="works digital-grid">
+   <figure>
+    <img src="images/1d1a7ead2cbde8e0d6.webp" width="1949" height="3600" loading="lazy" alt="Peça vertical da campanha de tratamentos">
+    <figcaption>Campanha em formato vertical</figcaption>
+   </figure>
+   <figure>
+    <img src="images/ee87048d41edfbd083.webp" width="2000" height="2000" loading="lazy" alt="Peça quadrada da campanha de tratamentos">
+    <figcaption>Campanha em formato quadrado</figcaption>
+   </figure>
+   <figure>
+    <img src="images/62e64a2feb5cc260cc.webp" width="1949" height="3600" loading="lazy" alt="Peça promocional com oferta de desconto">
+    <figcaption>Peça promocional</figcaption>
+   </figure>
+  </div>
+ </section>
+ <section class="section split credits">
+  <h2>Ficha do projeto</h2>
+  <dl>
+   <dt>Cliente</dt><dd>Patrícia Moraes</dd>
+   <dt>Design</dt><dd>Fred Clementoni / Clementoni Studio</dd>
+   <dt>Escopo</dt><dd>Redesign de logotipo, identidade visual, sinalização e peças digitais</dd>
+  </dl>
+ </section>
+</main>
+<footer><span>Clementoni Studio</span><a href="#top">Voltar ao início ↑</a></footer>
+</body>
+</html>

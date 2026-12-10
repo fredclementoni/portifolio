@@ -33,14 +33,16 @@
 .header-menu-icon::after{top:7px}
 .header-menu nav{
  position:absolute;z-index:8;inset:calc(100% + 8px) 0 auto auto;
- display:grid;gap:2px;width:190px;padding:8px;border-radius:14px;background:#21122f;
+ display:grid;gap:2px;width:190px;padding:8px;border-radius:14px;
+ background:#f3f0e9;color:#191510;
  box-shadow:0 10px 30px #0006;
 }
 .header-menu nav :is(a,button){
  display:flex;align-items:center;min-height:44px;padding:8px 12px;
- border:0;border-radius:8px;background:transparent;color:var(--ink);font:inherit;text-align:left;
+ border:0;border-radius:8px;background:transparent;color:inherit;font:inherit;text-align:left;
 }
-.header-menu nav :is(a,button):hover{background:#ffffff16}
+.header-menu nav :is(a,button):is(:hover,:focus-visible){background:#dededb}
+.header-menu nav :is(a,button):focus-visible{outline-color:#3d5848;outline-offset:-3px}
 .site-footer{
  display:grid;grid-template-columns:minmax(0,1fr);justify-items:center;gap:16px;
  margin-block-start:clamp(24px,4vw,56px);
@@ -160,11 +162,10 @@ body>main>.hero{
 }
 .hero-video{
  position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center 65%;
- opacity:.14;mix-blend-mode:screen;pointer-events:none;
+ opacity:.10;mix-blend-mode:screen;pointer-events:none;
  mask-image:linear-gradient(to bottom,transparent,#000 22%,#000 78%,transparent);
 }
 .hero>div,.hero>.intro{position:relative;z-index:1}
-@media(prefers-reduced-motion:reduce){.hero-video{display:none}}
 body>main>.hero h1{font-size:clamp(48px,6.4vw,100px);max-width:900px;margin:0;color:#fffaf3;text-align:left}
 body>main>.hero>.intro{color:#f4f1e9;line-height:1.6;font-size:16px;max-width:280px;margin:0}
 @media(max-width:800px){
@@ -300,6 +301,14 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
 .case-overview .case-meta{margin:0;align-self:start;font-size:13px;line-height:1.55}
 .case-overview .case-meta dt{color:#766e64;margin-top:15px}.case-overview .case-meta dt:first-child{margin-top:0}.case-overview .case-meta dd{margin:4px 0 0}
 .case-overview .project-tags{grid-column:1/-1;margin:0}
+@media(min-width:801px){
+ #project-dialog{width:min(1100px,88vw);max-height:86dvh}
+ #project-dialog.mano-case{height:86dvh}
+ #project-dialog.editorial-case .modal-body{padding:clamp(24px,3vw,40px)}
+ #project-dialog.editorial-case .modal-body>h2{font-size:clamp(38px,4.8vw,68px);margin-bottom:20px}
+ #project-dialog.editorial-case .details{padding-bottom:clamp(20px,3vw,32px)}
+ #project-dialog .case-opening-grid .case-image-button img{max-height:min(52dvh,480px)}
+}
 @media(max-width:700px){.case-opening-grid,.case-overview{grid-template-columns:1fr}.case-opening-grid{gap:12px}.case-opening-grid .case-image-button{border-radius:9px}.case-overview{gap:24px}.case-opening{padding-bottom:40px}}
 /* Área centralizada do portfólio. */
 #trabalhos,.services,.about,.site-footer{max-width:1440px;margin-inline:auto;padding-inline:clamp(18px,6.5vw,100px)}
@@ -308,7 +317,7 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
  grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;
  gap:clamp(24px,5vw,80px);padding-block:clamp(38px,5vw,75px);
 }
-.about-portrait{display:block;width:min(100%,480px);height:auto;justify-self:center}
+.about-portrait{display:block;width:min(90%,432px);height:auto;justify-self:center}
 .about-copy{min-width:0}
 .about-heading{
  margin:clamp(16px,2.4vw,28px) 0 0;font-size:clamp(24px,3vw,44px);
@@ -321,7 +330,7 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
 .about .about-description+.about-description{margin-top:12px}
 @media(max-width:560px){
  .about{grid-template-columns:minmax(0,1fr)}
- .about-portrait{width:min(100%,350px)}
+ .about-portrait{width:min(76.5%,267.75px)}
 }
 #trabalhos .count{padding:10px 0 20px}
 .grid{grid-template-columns:repeat(4,minmax(0,1fr));grid-auto-flow:row dense;padding-inline:0}
@@ -376,6 +385,13 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
  .grid{gap:10px}
  .grid .cover,.catalog-card .cover{border-radius:12px}
 }
+@font-face{
+ font-family:"The Absolute";
+ src:url("assets/fonts/THEABSOLUTE.OTF") format("opentype");
+ font-weight:400;
+ font-style:normal;
+ font-display:swap;
+}
 .services{padding-block:clamp(36px,5vw,72px) clamp(52px,6.5vw,96px)}
 .services>.section-title{margin-bottom:clamp(18px,2.5vw,36px)}
 .service-cards{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.3vw,20px)}
@@ -389,22 +405,42 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
  background-size:cover;
  background-repeat:no-repeat;
  text-align:left;font-size:clamp(14px,1.48vw,23px);font-weight:700;line-height:1.08;
- transition:border-color .2s ease,box-shadow .2s ease;
+ --service-zoom-transition:.75s ease-in-out;
+ transition:border-color .2s ease,box-shadow .2s ease,transform var(--service-zoom-transition);
+}
+.service-card:hover{
+ transform:scale(1.06);
+ --service-zoom-transition:.18s ease-out;
+}
+@media (prefers-reduced-motion:reduce){
+ .service-card{transition:transform var(--service-zoom-transition)!important}
+}
+.service-card > span{
+ font-family:"The Absolute","Segoe UI",system-ui,sans-serif;
+ font-size:206.31%;
+ font-weight:400;
+ letter-spacing:0.05em;
 }
 .service-card[aria-controls=servico-design]{
  --service-image:url("assets/servicos/design.webp");--service-crop:60%;
  --service-shade:linear-gradient(180deg,#290e1e75,transparent 53%);
 }
 .service-card[aria-controls=servico-trafego]{--service-image:url("assets/servicos/trafego.webp");--service-crop:80%}
-.service-card[aria-controls=servico-sites]{--service-image:url("assets/servicos/sites.webp");--service-crop:56%}
+.service-card[aria-controls=servico-sites]{
+ --service-image:url("assets/servicos/sites1.jpg");--service-crop:12px;
+ --service-ink:#0C0316;--service-color:#01db8f;
+ --service-shade:linear-gradient(var(--service-color) 14px,transparent 19px);
+ padding-block-start:clamp(16px,1.8vw,30px);
+}
 .service-card[aria-controls=servico-video]{--service-image:url("assets/servicos/video.webp");--service-crop:82%}
 .service-card[aria-controls=servico-arte]{
  --service-image:url("assets/servicos/arte.webp");--service-crop:89%;
  --service-ink:#2b1825;--service-color:#e4b99e;
 }
 .service-modal{
+ --service-modal-padding-inline:25px;
  width:min(760px,calc(100% - 24px));max-height:min(88dvh,calc(100dvh - 24px));overflow:hidden;
- background:#1e102d;color:var(--ink);border:0;border-radius:20px;
+ padding:0;background:#f3f0e9;color:#191510;border:0;border-radius:20px;
 }
 .service-modal[open]{display:flex;flex-direction:column}
 @media(width > 800px){
@@ -416,25 +452,33 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
  }
 }
 .service-modal::backdrop{background:#090410bb;backdrop-filter:blur(5px)}
-.service-modal-header{flex:none;padding:12px clamp(10px,3vw,24px) 14px}
+.service-modal-header{flex:none;padding:14px var(--service-modal-padding-inline) 16px}
 .service-modal-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:8px}
-.service-modal-heading h2{margin:0;font-size:1rem}
+.service-modal-heading h2{margin:0;font-family:Arial,Helvetica,sans-serif;font-size:1rem;font-weight:400}
 .service-modal-close{
  display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;
- background:transparent;color:var(--ink);font-size:26px;line-height:1;
+ background:transparent;color:inherit;font-size:26px;line-height:1;
 }
 .service-tabs{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(4px,1vw,9px)}
 .service-tabs button{
  min-width:0;min-height:44px;padding:6px 2px;border:0;
- background:transparent;color:var(--ink);font-size:clamp(12px,2.8vw,15px);font-weight:700;
+ background:transparent;color:inherit;font-size:clamp(12px,2.8vw,15px);font-weight:700;
 }
-.service-tabs button[aria-selected=true]{background:#d1b0f4;color:#261037;border-radius:999px}
+.service-tabs button[aria-selected=true]{background:#dededb;border-radius:999px}
+.service-modal :is(button,a):focus-visible{outline-color:#3d5848}
 .service-modal-close:focus-visible,.service-tabs button:focus-visible,.service-panel:focus-visible{outline-offset:-3px}
 .service-panel .contact{border-bottom:0}
 #project-dialog,#project-dialog :is(.modal-head,.close,.next,.demo,.project-tags span,.case-nav button,.case-more,.case-section,.case-document,.case-overview,.case-credits){border:0}
 #project-dialog .close,.case-lightbox-close{border:0;border-radius:0;background:transparent}
-.service-modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain}
-.service-panel{padding:clamp(16px,4vw,36px);padding-top:clamp(24px,4vw,42px)}
+#project-dialog .close{color:inherit}
+@media(hover:none) and (pointer:coarse){
+ #project-dialog .close:focus-visible,
+ .case-lightbox-close:focus-visible,
+ .service-modal-close:focus-visible,
+ .service-tabs button:focus-visible{outline:none}
+}
+.service-modal-body{min-height:0;overflow-y:auto;overscroll-behavior:contain;background:#f4f2ec}
+.service-panel{padding:24px var(--service-modal-padding-inline) clamp(24px,4vw,36px)}
 .service-panel h3{margin:0 0 clamp(18px,2vw,26px);font-size:clamp(22px,2.8vw,38px)}
 .service-panel p,.service-panel li{line-height:1.55;max-width:72ch}
 .service-panel p{margin:0 0 14px}
@@ -468,6 +512,7 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
 }
 @media(max-width:530px){
  .service-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .service-tabs button{padding-inline:0}
  .service-card[aria-controls=servico-arte]{
   grid-column:1/-1;aspect-ratio:auto;min-height:clamp(140px,39vw,190px);
   --service-shade:linear-gradient(90deg,#e4b99e 26%,#e4b99e00 48%);
@@ -493,7 +538,7 @@ dialog.editorial-case .details>p{font-size:clamp(19px,2.2vw,28px);line-height:1.
  </details>
 </header>
 <main><section class="hero">
- <video class="hero-video" data-src="assets/purple-fire-burns.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+ <video class="hero-video" poster="assets/purple-fire-poster.webp" src="assets/purple-fire-loop.mp4" autoplay muted loop playsinline aria-hidden="true"></video>
  <div><h1>Ideias que ganham<br>forma. E presença.</h1></div>
  <p class="intro">Design gráfico, marcas e experiências visuais.<br>Explore os projetos e descubra a ideia por trás de cada detalhe.</p>
 </section>
@@ -710,10 +755,35 @@ function renderCaseStudy(p,gallery){
 }
 
 function fillProject(){
- const p=projects[active],isMano=p.id==='mano-grow';dialog.classList.toggle('mano-case',isMano);dialog.classList.toggle('editorial-case',!isMano&&!!p.caseStudy);
+ const p=projects[active];
+ const isMano=p.id==='mano-grow';
+ const isPatricia=p.id==='patricia-moraes-micropigmetacao-e-estetica';
+ const hasDedicatedCase=isMano||isPatricia;
+ dialog.classList.toggle('mano-case',hasDedicatedCase);
+ dialog.classList.toggle('editorial-case',!hasDedicatedCase&&!!p.caseStudy);
  let frame=dialog.querySelector('.mano-frame');
- if(isMano){if(!frame){frame=document.createElement('iframe');frame.className='mano-frame';frame.title='Mano Grow — apresentação completa';frame.setAttribute('sandbox','allow-scripts');dialog.append(frame)}frame.hidden=false;frame.srcdoc=manoCase;document.querySelector('#project-title').textContent=p.title;dialog.scrollTop=0;return}
- if(frame){frame.hidden=true;frame.removeAttribute('srcdoc')}
+ if(hasDedicatedCase){
+  if(!frame){
+   frame=document.createElement('iframe');
+   frame.className='mano-frame';
+   dialog.append(frame);
+  }
+  frame.title=p.title+' — apresentação completa';
+  if(isMano){
+   frame.setAttribute('sandbox','allow-scripts');
+   frame.removeAttribute('src');
+   frame.srcdoc=manoCase;
+  }else{
+   frame.setAttribute('sandbox','allow-same-origin');
+   frame.src='portfolio-assets/cases/'+p.id+'/index.html';
+   frame.removeAttribute('srcdoc');
+  }
+  frame.hidden=false;
+  document.querySelector('#project-title').textContent=p.title;
+  dialog.scrollTop=0;
+  return;
+ }
+ if(frame){frame.hidden=true;frame.removeAttribute('src');frame.removeAttribute('srcdoc')}
  document.querySelector('#project-title').textContent=p.title;document.querySelector('#project-description').textContent=p.description;document.querySelector('.demo').hidden=!p.demo;
  const gallery=document.querySelector('.gallery');gallery.replaceChildren();
  if(p.caseStudy)renderCaseStudy(p,gallery);else{const images=p.gallery.length?p.gallery:[p.cover];images.forEach((src,i)=>{const img=document.createElement('img');img.src=src;img.alt=p.title+' — aplicação '+(i+1);img.loading=i?'lazy':'eager';gallery.append(img)})}
@@ -724,19 +794,6 @@ function fillProject(){
 const manoCase="<!doctype html><html lang=\"pt-BR\"><head><meta charset=\"utf-8\"><meta name=\"viewport\" content=\"width=device-width,initial-scale=1\"><title>Mano Grow — Clementoni Studio<\/title><meta name=\"description\" content=\"Identidade visual, ilustração autoral, embalagens e visualização 3D para Mano Grow. Um projeto de Fred Clementoni.\"><style>\n*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#f4f2ec;color:#161a16;font-family:'Segoe UI',system-ui,sans-serif}a{color:inherit}header{padding:26px 4vw;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #23292326}.studio{font-size:21px;font-weight:750;letter-spacing:-1px}.folio{font-size:11px;text-transform:uppercase;letter-spacing:2px}.intro{padding:70px 5vw 45px}.tag{font-size:11px;letter-spacing:2px;text-transform:uppercase}h1{font-size:clamp(72px,12vw,180px);letter-spacing:-.075em;line-height:.9;font-weight:500;margin:30px 0}.intro-bottom{display:flex;justify-content:space-between;gap:30px;align-items:end}.intro-bottom p{max-width:420px;font-size:18px;line-height:1.5}.disciplines{font-size:12px;line-height:1.8}.hero{background:#0a2018;padding:50px 4vw 0;overflow:hidden;text-align:center;color:white}.hero h2{font-size:clamp(38px,6vw,88px);letter-spacing:-.05em;font-weight:500;max-width:800px;margin:20px auto 42px;line-height:1}.hero img{display:block;width:100%;max-width:1500px;margin:auto}.story{display:grid;grid-template-columns:1fr 2fr;gap:7vw;padding:100px 7vw}.story h2{font-size:clamp(32px,4vw,58px);line-height:1.05;letter-spacing:-.045em;font-weight:500;margin:0 0 25px}.story p{font-size:18px;line-height:1.65;max-width:750px;margin:0 0 18px}.aside{font-size:12px;line-height:1.8}.logo-stage{background:#e6e8d7;display:grid;grid-template-columns:1.15fr 1fr;min-height:550px;align-items:center}.logo-art{padding:65px;text-align:center}.logo-art img{width:80%;max-width:400px;max-height:440px;object-fit:contain}.logo-copy{padding:60px 7vw 60px 20px}.logo-copy h3{font-size:40px;line-height:1.05;letter-spacing:-1.5px;font-weight:500}.logo-copy p{line-height:1.7;max-width:390px}.palette{display:grid;grid-template-columns:repeat(5,1fr)}.swatch{padding:30px 15px;color:white;min-height:190px;display:flex;flex-direction:column;justify-content:space-between}.swatch strong{font-size:clamp(18px,2.8vw,42px);font-weight:500;letter-spacing:-1px}.swatch small{font-size:11px;line-height:1.5}.label-section{background:#111711;color:#f5f3eb;padding:80px 5vw}.section-heading{display:flex;justify-content:space-between;align-items:start;gap:30px;margin-bottom:40px}.section-heading h2{font-size:clamp(32px,4.5vw,64px);line-height:1.03;letter-spacing:-.04em;font-weight:500;margin:0;max-width:650px}.section-heading p{font-size:15px;line-height:1.6;max-width:330px;margin:0}.label-section>img{width:100%;display:block}.label-tabs{display:flex;gap:10px;flex-wrap:wrap;margin:30px 0 20px}.label-tabs button{border:1px solid #ffffff60;background:none;color:inherit;padding:12px 23px;border-radius:30px;cursor:pointer;font:inherit;font-size:13px}.label-tabs button[aria-selected=true]{background:#f4f2ec;color:#111}.label-tabs button:focus-visible,a:focus-visible{outline:3px solid #b0df86;outline-offset:4px}.label-note{font-size:12px;color:#bbc4b9}.pair{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}.pair figure{margin:0;background:#e5e4df;display:flex;flex-direction:column}.pair img{width:100%;display:block;aspect-ratio:1;object-fit:contain}.pair figcaption{font-size:11px;padding:17px 20px;text-transform:uppercase;letter-spacing:1.5px}.wide{padding:14px}.wide img{width:100%;display:block}.social{padding:60px 4vw;background:#e5e8dc}.social-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.social-grid img{width:100%;height:auto;display:block}.credits{padding:80px 7vw;background:#0a2018;color:#f4f2ec;display:grid;grid-template-columns:1fr 2fr;gap:7vw}.credits h2{font-size:clamp(32px,4vw,60px);font-weight:500;letter-spacing:-2px;margin:15px 0}.credits p{line-height:1.7;max-width:700px}.credits dl{display:grid;grid-template-columns:1fr 2fr;font-size:13px;gap:12px}.credits dd{margin:0}.credits dt{color:#aabcae}footer{padding:25px 4vw;display:flex;justify-content:space-between;gap:20px;font-size:12px}footer a{text-decoration:none}#label-image img{width:100%;height:auto;display:block}.hidden{display:none}@media(max-width:700px){header{padding:22px}.folio{font-size:9px}.studio{font-size:18px}.intro{padding:55px 22px 30px}.intro-bottom{display:block}.hero{padding:35px 12px 0}.story{grid-template-columns:1fr;padding:55px 24px;gap:25px}.story p{font-size:16px}.logo-stage{grid-template-columns:1fr}.logo-art{padding:45px}.logo-copy{padding:0 25px 35px}.logo-copy h3{font-size:34px}.palette{grid-template-columns:repeat(5,1fr)}.swatch{padding:20px 7px;min-height:140px}.swatch strong{font-size:16px;letter-spacing:0}.swatch small{font-size:9px}.section-heading{display:block}.section-heading p{margin-top:25px}.label-section{padding:45px 18px}.label-tabs{gap:6px}.label-tabs button{padding:10px 15px}.pair{grid-template-columns:1fr}.social-grid{gap:6px}.social{padding:40px 12px}.credits{grid-template-columns:1fr;padding:50px 24px;gap:20px}.credits dl{grid-template-columns:1fr}.credits dt{margin-top:10px}footer{font-size:10px}}\n\n/* Ambiente de cultivo: luz difusa e vegetação abstrata fora de foco. */\n.hero{position:relative;isolation:isolate;background:#10251b;padding-bottom:40px}\n.hero::before{content:\"\";position:absolute;inset:-60px;z-index:-2;background:radial-gradient(ellipse at 72% 15%,#e7efb78c 0,transparent 25%),radial-gradient(ellipse at 15% 32%,#54813f 0,transparent 28%),radial-gradient(ellipse at 92% 60%,#608c3e 0,transparent 27%),radial-gradient(ellipse at 45% 78%,#3e6348 0,transparent 40%),linear-gradient(115deg,#081b16,#29442d 53%,#14271c);filter:blur(35px)}\n.hero::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:31%;z-index:-1;background:linear-gradient(0deg,#1b201a,#a1a57e30);border-top:1px solid #e1efb314;filter:blur(8px)}\n.hero img{position:relative;width:100%;filter:drop-shadow(0 24px 17px #0006)}\n@media(max-width:700px){.hero{padding-bottom:24px}}\n\n<\/style><\/head><body id=\"top\"><header><span class=\"studio\">Clementoni Studio<\/span><span class=\"folio\">Projetos selecionados / 01<\/span><\/header><main>\n<section class=\"intro\"><span class=\"tag\">Mano Grow / Identidade & embalagem<\/span><h1>Raízes que<br>conectam.<\/h1><div class=\"intro-bottom\"><p>Uma identidade autoral para uma marca que transforma resíduos de hortifruti em nutrição para plantas.<\/p><div class=\"disciplines\">Identidade visual · Ilustração manual<br>Design de rótulos · Visualização 3D<br>Materiais promocionais<\/div><\/div><\/section>\n<section class=\"hero\"><span class=\"tag\">Da natureza, um novo ciclo.<\/span><h2>Viva a magia<br>da natureza.<\/h2><img class=\"\" src=\"assets/inline/c73677a6ae724f3a81e222f8.webp\" alt=\"Visualização 3D da família de cinco frascos Mano Grow\" loading=\"lazy\"><\/section>\n<section class=\"story\"><div class=\"aside\"><span class=\"tag\">01 / O projeto<\/span><p>Cliente — Mano Grow<br>Segmento — Fertilizantes organominerais<br>Design — Fred Clementoni<\/p><\/div><div><h2>Cultivar uma marca.<br>Conectar uma ideia.<\/h2><p>A Mano Grow aproveita resíduos de hortifruti que seriam descartados para produzir fertilizantes organominerais. A identidade aproxima essa origem de uma linguagem jovem, informal e ligada ao cultivo.<\/p><p>O trabalho reuniu a criação do logotipo, grafismos autorais, rótulos e mockups 3D dos frascos, com desdobramentos para comunicação e materiais promocionais.<\/p><\/div><\/section>\n<section class=\"logo-stage\"><div class=\"logo-art\"><img class=\"\" src=\"assets/inline/27c5736e0c0b6afb844c3f87.webp\" alt=\"Logotipo Mano Grow: elementos semelhantes a raízes formam uma mão\" loading=\"lazy\"><\/div><div class=\"logo-copy\"><span class=\"tag\">02 / A identidade<\/span><h3>Uma mão.<br>Muitas conexões.<\/h3><p>Elementos que se entrelaçam como raízes dão forma à mão. O nome conecta <em>mano<\/em>, mão em espanhol, a <em>grow<\/em>, crescer em inglês, e à proximidade de chamar alguém de “mano”.<\/p><p>As letras minúsculas trazem juventude e informalidade. Uma semente no “o” acrescenta uma referência sutil ao plantio.<\/p><\/div><\/section>\n<section class=\"story\"><span class=\"tag\">03 / Sistema visual<\/span><div><h2>Cinco cores.<br>Uma mesma natureza.<\/h2><p>As cores distinguem os produtos e suas aplicações no cultivo. O símbolo, a tipografia e a estrutura dos rótulos mantêm a família unida, enquanto os grafismos dão personalidade a cada versão.<\/p><\/div><\/section>\n<div class=\"palette\"><div class=\"swatch\" style=\"background:#e7a000\"><strong>Raiz<\/strong><small>Enraizamento e fase vegetativa.<\/small><\/div><div class=\"swatch\" style=\"background:#ed692e\"><strong>Micros<\/strong><small>Fases vegetativa, floração e frutificação.<\/small><\/div><div class=\"swatch\" style=\"background:#009460\"><strong>Vega<\/strong><small>Fases vegetativa e frutificação.<\/small><\/div><div class=\"swatch\" style=\"background:#702080\"><strong>Flora<\/strong><small>Floração e frutificação.<\/small><\/div><div class=\"swatch\" style=\"background:#104f89\"><strong>Engorda<\/strong><small>Floração e frutificação.<\/small><\/div><\/div>\n<section class=\"label-section\"><div class=\"section-heading\"><h2>Do traço no papel<br>ao corpo do frasco.<\/h2><p>Todos os grafismos foram desenhados manualmente e depois digitalizados. Nos rótulos, o traço autoral convive com informações de produto e uma estrutura comum à linha.<\/p><\/div><div class=\"label-tabs\" role=\"tablist\" aria-label=\"Escolha um rótulo\"><button id=\"tab-RAIZ\" role=\"tab\" aria-selected=\"true\" aria-controls=\"panel-RAIZ\" tabindex=\"0\" data-id=\"RAIZ\">Raiz<\/button><button id=\"tab-MICROS\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-MICROS\" tabindex=\"-1\" data-id=\"MICROS\">Micros<\/button><button id=\"tab-VEGA\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-VEGA\" tabindex=\"-1\" data-id=\"VEGA\">Vega<\/button><button id=\"tab-FLORA\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-FLORA\" tabindex=\"-1\" data-id=\"FLORA\">Flora<\/button><button id=\"tab-ENGORDA\" role=\"tab\" aria-selected=\"false\" aria-controls=\"panel-ENGORDA\" tabindex=\"-1\" data-id=\"ENGORDA\">Engorda<\/button><\/div><div id=\"label-image\"><div role=\"tabpanel\" id=\"panel-RAIZ\" aria-labelledby=\"tab-RAIZ\" ><img class=\"\" src=\"assets/inline/5ae4435a091037860c2b7b3d.webp\" alt=\"Rótulo completo Mano Raiz, com grafismos desenhados à mão\" loading=\"lazy\"><\/div><div role=\"tabpanel\" id=\"panel-MICROS\" aria-labelledby=\"tab-MICROS\" hidden><img class=\"\" src=\"assets/inline/b8e9915f830747a4295df1cc.webp\" alt=\"Rótulo completo Mano Micros, com grafismos desenhados à mão\" loading=\"lazy\"><\/div><div role=\"tabpanel\" id=\"panel-VEGA\" aria-labelledby=\"tab-VEGA\" hidden><img class=\"\" src=\"assets/inline/eaaf09f3828950cd50f823ac.webp\" alt=\"Rótulo completo Mano Vega, com grafismos desenhados à mão\" loading=\"lazy\"><\/div><div role=\"tabpanel\" id=\"panel-FLORA\" aria-labelledby=\"tab-FLORA\" hidden><img class=\"\" src=\"assets/inline/8685e8087affee8d7eb93829.webp\" alt=\"Rótulo completo Mano Flora, com grafismos desenhados à mão\" loading=\"lazy\"><\/div><div role=\"tabpanel\" id=\"panel-ENGORDA\" aria-labelledby=\"tab-ENGORDA\" hidden><img class=\"\" src=\"assets/inline/041fa7487e82714fd89797ef.webp\" alt=\"Rótulo completo Mano Engorda, com grafismos desenhados à mão\" loading=\"lazy\"><\/div><\/div><p class=\"label-note\">Rótulos originais de 300 ml. As indicações dos produtos se sobrepõem ao longo do cultivo.<\/p><\/section>\n<section class=\"story\"><span class=\"tag\">04 / A marca em circulação<\/span><div><h2>Uma linguagem que<br>vai além do rótulo.<\/h2><p>Cor, símbolo e ilustração conectam embalagens, materiais de exposição e peças promocionais. A identidade ganha presença em diferentes formatos e escalas.<\/p><\/div><\/section>\n<div class=\"pair\"><figure><img class=\"\" src=\"assets/inline/bbe11fafc9f1af23995ac5df.webp\" alt=\"Mockup das duas faces do móbile promocional\" loading=\"lazy\"><figcaption>Móbile / comunicação suspensa<\/figcaption><\/figure><figure><img class=\"\" src=\"assets/inline/865e16eb43adf24b6eb4b6ed.webp\" alt=\"Mockup do display Mano Grow para folhetos\" loading=\"lazy\"><figcaption>Display / ponto de contato<\/figcaption><\/figure><\/div>\n<div class=\"pair\"><figure><img class=\"\" src=\"assets/inline/1cfaaa9bf5e8aea794568768.webp\" alt=\"Aplicação do símbolo e nome Mano Grow em boné\" loading=\"lazy\"><figcaption>Boné / aplicação da identidade<\/figcaption><\/figure><figure><img class=\"\" src=\"assets/inline/2ee4174148584b9cb6439168.webp\" alt=\"Mockup de meia com identidade Mano Grow\" loading=\"lazy\"><figcaption>Meia / material promocional<\/figcaption><\/figure><\/div>\n<section class=\"social\"><div class=\"section-heading\"><h2>O mesmo universo.<br>Outras conversas.<\/h2><p>Uma seleção de peças digitais que leva as cores e os grafismos da linha para a comunicação dos produtos.<\/p><\/div><div class=\"social-grid\"><img class=\"\" src=\"assets/inline/95217403e380e509856ff06b.webp\" alt=\"Peça digital Mano Grow — Micros\" loading=\"lazy\"><img class=\"\" src=\"assets/inline/9bf429433925c64e6378f0a3.webp\" alt=\"Peça digital Mano Grow — Vega\" loading=\"lazy\"><img class=\"\" src=\"assets/inline/bf192b1122045d5ad5b0cc15.webp\" alt=\"Peça digital Mano Grow — Flora\" loading=\"lazy\"><\/div><\/section>\n<section class=\"credits\"><div><span class=\"tag\">05 / Ficha do projeto<\/span><h2>Mano Grow<\/h2><\/div><div><p>Da criação do símbolo às aplicações, um sistema visual construído para dar unidade à marca e personalidade à sua linha de produtos.<\/p><dl><dt>Criação e design<\/dt><dd>Fred Clementoni / Clementoni Studio<\/dd><dt>Escopo apresentado<\/dt><dd>Logotipo, identidade visual, ilustração manual, rótulos, mockups 3D dos frascos e materiais promocionais.<\/dd><dt>Sobre as imagens<\/dt><dd>A apresentação reúne artes finais e mockups de aplicação do projeto.<\/dd><\/dl><\/div><\/section><\/main><footer><span>Clementoni Studio / Fred Clementoni<\/span><a href=\"#top\">Voltar ao início<\/a><\/footer><script>const tabs=[...document.querySelectorAll('[role=tab]')];function select(t){tabs.forEach(b=>{const on=b===t;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;document.getElementById('panel-'+b.dataset.id).hidden=!on})}tabs.forEach((t,i)=>{t.onclick=()=>select(t);t.onkeydown=e=>{let n;if(e.key==='ArrowRight')n=(i+1)%tabs.length;if(e.key==='ArrowLeft')n=(i+tabs.length-1)%tabs.length;if(e.key==='Home')n=0;if(e.key==='End')n=tabs.length-1;if(n!==undefined){e.preventDefault();select(tabs[n]);tabs[n].focus()}}});<\/script><\/body><\/html>";
 function openProject(index){active=index;returnFocus=document.activeElement;fillProject();dialog.showModal();document.body.classList.add('modal-open');document.querySelector('.close').focus({preventScroll:true});dialog.scrollTop=0}
 document.querySelector('.close').onclick=()=>dialog.close();dialog.addEventListener('click',e=>{if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}});dialog.addEventListener('close',()=>{document.body.classList.remove('modal-open');returnFocus?.focus()});document.querySelector('.next').onclick=()=>{active=(active+1)%projects.length;fillProject();document.querySelector('.close').focus()};
-const heroVideo=document.querySelector('.hero-video');
-const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
-function updateHeroVideo(){
- if(reducedMotion.matches){
-  heroVideo.pause();
-  return;
- }
- if(!heroVideo.hasAttribute('src'))heroVideo.src=heroVideo.dataset.src;
- heroVideo.play().catch(()=>{});
-}
-reducedMotion.addEventListener('change',updateHeroVideo);
-updateHeroVideo();
-
 const serviceModal=document.querySelector('#modal-servicos');
 const serviceBody=serviceModal.querySelector('.service-modal-body');
 const serviceTabs=[...serviceModal.querySelectorAll('[role=tab]')];
